@@ -3,22 +3,47 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start"><strong>Get started</strong></a> ·
+  <a href="#install-with-one-prompt"><strong>Install</strong></a> ·
   <a href="docs/DE.md">Deutsch</a> ·
-  <a href="https://github.com/hb442/goodnotes-web-mcp/releases">Download</a> ·
+  <a href="https://github.com/hb442/goodnotes-web-mcp/releases">Releases</a> ·
   <a href="docs/TOOLS.md">Action reference</a> ·
   <a href="https://github.com/hb442/goodnotes-web-mcp/issues">Report an issue</a>
 </p>
 
-# Goodnotes MCP Server — Your Goodnotes, with an assistant
+# Goodnotes MCP Server for Claude, Codex and other AI assistants
 
-Find a passage, organize your notebooks, revise a card, or turn a lecture into a learning board with source images and practice questions. **Goodnotes Web MCP connects a compatible AI assistant to your Goodnotes Web library** through a separate local browser session.
+**Let your AI assistant search, read and edit the notes you already have in Goodnotes.** Find a passage, organize your notebooks, revise a card, or turn a lecture into a learning board with source images and practice questions.
 
-Experimental **v0.21.1**, with 107 actions. Developed and live-tested on Windows with Chrome.
+Goodnotes' own ChatGPT and Claude integration [creates new documents only](https://support.goodnotes.com/hc/en-us/articles/15790373823887) and cannot edit or analyze documents already in your library. This MCP server works with your existing library, through a separate local browser session on Goodnotes Web.
 
 - **Work with your notes:** read, search, organize and build editable learning materials.
 - **Keep edits deliberate:** explicit document permissions, saved operation receipts and reload checks.
 - **Start with a copy:** try a duplicated board and inspect the result before using originals.
+
+Experimental **v0.21.1**, with 107 actions. Developed and live-tested on Windows with Chrome.
+
+## Install with one prompt
+
+Copy this into an assistant that can run commands on your computer, such as Claude Code or Codex:
+
+```text
+Install the Goodnotes MCP server from https://github.com/hb442/goodnotes-web-mcp on this computer and connect it to the app I am using.
+
+If you can run commands here, do the steps yourself and stop only where I have to act. If you cannot, guide me through them one at a time.
+
+1. Check that Node.js 22.13 or newer and Google Chrome or Microsoft Edge are installed. Ask me before installing anything that is missing.
+2. Run: npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/archive/refs/heads/main.tar.gz
+3. Run: goodnotes-web-mcp login
+   (add --browser msedge if I only have Edge)
+   It opens a separate browser window and waits until that window is closed, so allow several minutes. I sign in to Goodnotes there myself and then close the window. Never ask me for my password.
+4. Run: goodnotes-web-mcp doctor
+   It should report "signedIn": true.
+5. Run: goodnotes-web-mcp config
+   Add the printed "goodnotes-web" entry to the MCP settings of this app and keep my other servers.
+6. Tell me to restart the app. After that, list my Goodnotes documents as a test. Do not edit anything yet.
+```
+
+Other chatbots can walk you through the same steps, but the finished connection needs an app that can launch local MCP servers. A chatbot that only runs in the browser cannot use it. Prefer to do it yourself? [Install by hand](#install-by-hand).
 
 **Unofficial community project.** Not affiliated with Goodnotes. Licensed for **personal, noncommercial use**; [read the terms](LICENSE). The server uses its own browser profile and does not capture or control your desktop.
 
@@ -50,47 +75,43 @@ These are requests for your MCP assistant, not built-in one-click commands. The 
 
 **Also supported:** PDF import/export, local English/German OCR, native handwriting recognition, text formatting, image cropping, page organization, guarded copying/moving, and resumable batches. [See all capabilities](docs/CAPABILITIES.md) or browse the [action reference](docs/TOOLS.md).
 
-## Quick start
+## Install by hand
 
 You need **Node.js 22.13+**, **Google Chrome or Microsoft Edge**, a Goodnotes account that can access its documents on the Web, and an MCP client that can launch local programs. macOS and Linux have not been tested live.
 
 ### 1. Install and sign in
 
-Download and extract the [current source release](https://github.com/hb442/goodnotes-web-mcp/releases/tag/v0.21.1), or clone this repository. Open a terminal in the project folder:
-
 ```sh
-npm ci --ignore-scripts
-npm run browser:install
-npm run login
+npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/archive/refs/heads/main.tar.gz
+goodnotes-web-mcp login
+goodnotes-web-mcp doctor
 ```
 
-Sign in yourself in the separate Chrome window, then **close every window belonging to that separate profile**. The sign-in window runs without automation. Your normal browser profile is not imported. On Windows, `setup.cmd` runs the installation steps for you.
+`login` opens a separate Chrome window. Sign in yourself, then **close every window belonging to that separate profile**. The sign-in window runs without automation, and your normal browser profile is not imported. `doctor` checks the result.
 
-Then check the setup:
-
-```sh
-npm run doctor
-```
-
-Using Edge? Run `npm run login -- --browser msedge`. [Full setup and troubleshooting](docs/SETUP.md).
+Using Edge? Run `goodnotes-web-mcp login --browser msedge`. To update later, run the install command again. [Full setup, source checkout and troubleshooting](docs/SETUP.md).
 
 ### 2. Connect your assistant
 
-Add a local stdio MCP server to your client. Replace the example path with the **absolute path on your computer**:
+```sh
+goodnotes-web-mcp config
+```
+
+This prints a ready-made entry with the correct paths for your computer. Add it to your client's MCP settings and restart the client:
 
 ```json
 {
   "mcpServers": {
     "goodnotes-web": {
-      "command": "node",
-      "args": ["C:/path/to/goodnotes-web-mcp/src/server.mjs"],
+      "command": "/path/to/node",
+      "args": ["/path/to/goodnotes-web-mcp/src/server.mjs"],
       "env": { "GOODNOTES_MCP_MODE": "compact" }
     }
   }
 }
 ```
 
-This example enables **compact mode**: three entry tools discover the same 107 actions as needed. Omit `env` to expose every individual tool. [Compact mode](docs/COMPACT.md) · [Full-mode JSON](examples/mcp-client.json) · [Codex configuration](examples/codex-compact.toml).
+The entry enables **compact mode**: three entry tools discover the same 107 actions as needed. Remove `env` to expose every individual tool. [Compact mode](docs/COMPACT.md) · [Codex configuration](examples/codex-compact.toml).
 
 A cloud-only MCP client cannot launch this local server directly. Goodnotes and your AI client have their own account and usage requirements; the server does not require a separate paid AI API key.
 
@@ -99,7 +120,7 @@ A cloud-only MCP client cannot launch this local server directly. Goodnotes and 
 Duplicate a non-critical board in Goodnotes, give the copy a clear title, and authorize that exact URL and title:
 
 ```sh
-node src/cli.mjs allow "https://web.goodnotes.com/s/YOUR_DOCUMENT_ID" "MCP Test Board"
+goodnotes-web-mcp allow "https://web.goodnotes.com/s/YOUR_DOCUMENT_ID" "MCP Test Board"
 ```
 
 Restart the MCP connection after changing CLI permissions. Existing documents are not writable by default; documents explicitly created or duplicated through the MCP are authorized automatically.

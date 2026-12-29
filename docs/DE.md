@@ -30,21 +30,51 @@ Der Helfer läuft in einer eigenen, unsichtbaren Browser-Sitzung. Er steuert wed
 
 ## Einrichten
 
-1. Node.js ab Version 22.13 installieren.
-2. Im Projektordner `setup.cmd` starten. Alternativ: `npm ci --ignore-scripts`, `npm run browser:install`, dann `npm run login`.
-3. Im separaten, normalen Chrome-Fenster bei Goodnotes anmelden und danach alle Fenster dieses zusätzlichen Profils schließen. Während der Anmeldung läuft keine automatische Browsersteuerung.
-4. Mit `npm run doctor` prüfen, ob die Anmeldung funktioniert.
-5. In Goodnotes eine Testkopie erstellen und deren URL sowie exakten Titel freigeben:
+**Am einfachsten mit einem Prompt.** Kopiere ihn in einen Assistenten, der auf deinem Rechner Befehle ausführen kann, zum Beispiel Claude Code oder Codex:
 
-```sh
-node src/cli.mjs allow "https://web.goodnotes.com/s/DEINE_DOKUMENT_ID" "MCP Test Board"
+```text
+Installiere den Goodnotes-MCP-Server von https://github.com/hb442/goodnotes-web-mcp auf diesem Rechner und verbinde ihn mit der App, die ich gerade benutze.
+
+Wenn du hier Befehle ausführen kannst, erledige die Schritte selbst und halte nur an, wenn ich etwas tun muss. Wenn nicht, führe mich einzeln durch die Schritte.
+
+1. Prüfe, ob Node.js ab Version 22.13 und Google Chrome oder Microsoft Edge installiert sind. Frag mich, bevor du etwas Fehlendes installierst.
+2. Führe aus: npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/archive/refs/heads/main.tar.gz
+3. Führe aus: goodnotes-web-mcp login
+   (mit --browser msedge, falls ich nur Edge habe)
+   Es öffnet ein eigenes Browserfenster und wartet, bis es geschlossen ist. Plane dafür mehrere Minuten ein. Ich melde mich dort selbst bei Goodnotes an und schließe dann das Fenster. Frag mich nie nach meinem Passwort.
+4. Führe aus: goodnotes-web-mcp doctor
+   Es sollte "signedIn": true melden.
+5. Führe aus: goodnotes-web-mcp config
+   Trage den ausgegebenen Eintrag "goodnotes-web" in die MCP-Einstellungen dieser App ein und lass meine anderen Server unverändert.
+6. Sag mir, dass ich die App neu starten soll. Liste danach zum Test meine Goodnotes-Dokumente auf. Bearbeite noch nichts.
 ```
 
-6. Den MCP-Client mit dem absoluten Pfad zu `src/server.mjs` verbinden. Beispiele stehen in `examples/`.
+Ein Chatbot, der nur im Browser läuft, kann den Server nicht starten. Es braucht eine App, die lokale MCP-Server unterstützt.
+
+**Von Hand:**
+
+1. Node.js ab Version 22.13 installieren.
+2. Im Terminal installieren und anmelden:
+
+```sh
+npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/archive/refs/heads/main.tar.gz
+goodnotes-web-mcp login
+```
+
+3. Im separaten, normalen Chrome-Fenster bei Goodnotes anmelden und danach alle Fenster dieses zusätzlichen Profils schließen. Während der Anmeldung läuft keine automatische Browsersteuerung.
+4. Mit `goodnotes-web-mcp doctor` prüfen, ob die Anmeldung funktioniert.
+5. Mit `goodnotes-web-mcp config` den fertigen Eintrag ausgeben, in die MCP-Einstellungen deiner App übernehmen und die App neu starten.
+6. In Goodnotes eine Testkopie erstellen und deren URL sowie exakten Titel freigeben:
+
+```sh
+goodnotes-web-mcp allow "https://web.goodnotes.com/s/DEINE_DOKUMENT_ID" "MCP Test Board"
+```
+
+Zum Aktualisieren den Installationsbefehl noch einmal ausführen.
 
 Die Anmeldung bleibt auf deinem Rechner gespeichert. Deine bestehende Browser-Anmeldung wird nicht kopiert. Solange das Anmeldefenster offen ist, kann der Server dieselbe Sitzung nicht verwenden.
 
-Chrome muss installiert sein. Alternativ lässt sich installiertes Edge mit `npm run login -- --browser msedge` verwenden. Der Helfer merkt sich den gewählten Browser. Bei einem Wechsel wird ein eigenes zusätzliches Profil verwendet; vorhandene Profile werden nicht kopiert oder überschrieben.
+Chrome muss installiert sein. Alternativ lässt sich installiertes Edge mit `goodnotes-web-mcp login --browser msedge` verwenden. Der Helfer merkt sich den gewählten Browser. Bei einem Wechsel wird ein eigenes zusätzliches Profil verwendet; vorhandene Profile werden nicht kopiert oder überschrieben.
 
 Google kann die Anmeldung aus automatisch gesteuerten Browsern ablehnen. Deshalb erfolgt die Anmeldung jetzt manuell im normalen Browser. Das ist eine mögliche Ursache für Anmeldefehler, kein Beleg für die Ursache jeder allgemeinen Fehlermeldung.
 
@@ -114,7 +144,7 @@ Der MCP hängt von der Goodnotes-Weboberfläche ab. Nicht jede App-Funktion ist 
 ## Zugriff entfernen
 
 ```sh
-node src/cli.mjs revoke "https://web.goodnotes.com/s/DEINE_DOKUMENT_ID"
+goodnotes-web-mcp revoke "https://web.goodnotes.com/s/DEINE_DOKUMENT_ID"
 ```
 
 Danach den MCP-Server neu starten. Zum vollständigen Trennen den Eintrag aus deinem MCP-Client entfernen. Der lokale Goodnotes-Sitzungsordner kann nach Beenden des Helfers separat gelöscht werden; er liegt unter Windows in `%LOCALAPPDATA%/goodnotes-web-mcp`.
@@ -123,7 +153,7 @@ Danach den MCP-Server neu starten. Zum vollständigen Trennen den Eintrag aus de
 
 | Meldung | Bedeutung |
 | --- | --- |
-| `LOGIN_REQUIRED` | Noch einmal mit `npm run login` anmelden. |
+| `LOGIN_REQUIRED` | Noch einmal mit `goodnotes-web-mcp login` anmelden. |
 | `already in use` | Ein anderer Helfer oder das Anmeldefenster verwendet die Sitzung. Diesen Prozess zuerst beenden. |
 | `WRITE_NOT_ALLOWED` | URL und Titel sind nicht beide freigegeben. |
 | `STALE_VIEW` / `STALE_TARGET` | Neue Vorschau bzw. neues Lesen notwendig. |

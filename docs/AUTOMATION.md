@@ -86,8 +86,8 @@ Library cards expose document/folder `favorite` flags when their native controls
 `goodnotes_manage_folder` supports `rename` and `move`, using the exact `itemPath` and `expectedTitle`. Newly created folders are authorized automatically from 0.5 onward. Existing folders require a local permission, independently of document permissions:
 
 ```sh
-node src/cli.mjs allow-folder '["00000000-0000-4000-8000-000000000001"]' "Exact folder title"
-node src/cli.mjs revoke-folder '["00000000-0000-4000-8000-000000000001"]'
+goodnotes-web-mcp allow-folder '["00000000-0000-4000-8000-000000000001"]' "Exact folder title"
+goodnotes-web-mcp revoke-folder '["00000000-0000-4000-8000-000000000001"]'
 ```
 
 Replace the JSON array with the folder's returned item path, including ancestors. The command binds both path and exact title. It does not authorize editing any document's contents. Folder permissions are checked from disk on each operation; independently authorized child folders retain their own permissions.

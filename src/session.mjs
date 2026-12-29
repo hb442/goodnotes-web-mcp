@@ -69,5 +69,7 @@ export async function login(config, { browser = 'chrome' } = {}) {
 
 export async function ensureGoodnotes(page) {
   if (new URL(page.url()).origin !== ORIGIN)
-    throw new Error('Goodnotes sign-in is required. Run npm run login first.');
+    throw new Error(
+      'Goodnotes sign-in is required. Run goodnotes-web-mcp login (npm run login in a source checkout) first.',
+    );
 }
