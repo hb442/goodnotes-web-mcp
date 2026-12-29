@@ -74,7 +74,10 @@ Remote or cloud MCP clients cannot launch a local stdio process (see [SETUP.md](
 
 - Wrap the server with a stdio to Streamable HTTP bridge, e.g. `supergateway` (`--outputTransport streamableHttp`, endpoint `/mcp`, `--healthEndpoint`).
 - Put it behind your reverse proxy **with authentication** (basic auth at the proxy is enough; clients that detect Basic Auth send the base64 of `user:password` as the token).
-- Protocol notes: POST only — a plain `GET /mcp` answers `Method not allowed`, which is normal; clients must send `Accept: application/json, text/event-stream` or the bridge answers `406`.
+- Protocol notes: POST only — a plain `GET /mcp` answers `Method not allowed`, which is normal; clients must send `Accept: application/json, text/event-stream`, or the bridge rejects the request.
+
+> [!WARNING]
+> The bridge itself has no login. Every container on the same Docker network can reach port 8000 directly and use your Goodnotes session without passing the reverse proxy's authentication. Give this container a dedicated network that only the reverse proxy joins, as in the example below, and never publish ports 8000 or 6080 on the host.
 
 Verify end to end through your proxy:
 
@@ -89,6 +92,11 @@ curl -i -X POST https://goodnotes-mcp.example.com/mcp \
 ## 6. Complete example (Docker Compose + Traefik)
 
 Labels and middleware names below are placeholders; adapt them to your proxy. The build uses Compose `dockerfile_inline` (requires Docker Compose 2.17 or later).
+
+Before the first start:
+
+- Create the dedicated network with `docker network create goodnotes-mcp` and attach only your reverse proxy to it.
+- Set `APPDATA_DIR` and `VNC_PASSWORD` in an `.env` file next to the Compose file. The noVNC screen shows a signed-in Goodnotes browser, so the container does not start without a password. VNC uses only the first eight characters; keep the proxy authentication in front of it as well.
 
 ```yaml
 services:
@@ -109,7 +117,7 @@ services:
         WORKDIR /app
         COPY . .
         RUN npm ci --ignore-scripts \
-            && npm install --no-save supergateway \
+            && npm install --no-save supergateway@4.5.0 \
             && npm cache clean --force
         # Playwright-based sign-in window (workaround for section 4).
         RUN printf '%s\n' \
@@ -133,7 +141,8 @@ services:
               'rm -f /tmp/.X99-lock' \
               'Xvfb :99 -screen 0 1600x1000x24 -nolisten tcp &' \
               'timeout 10 sh -c "while [ ! -S /tmp/.X11-unix/X99 ]; do sleep 0.2; done" || { echo "Xvfb did not start" >&2; exit 1; }' \
-              'x11vnc -display :99 -forever -shared -nopw -quiet &' \
+              'x11vnc -storepasswd "$$VNC_PASSWORD" /tmp/.vncpass >/dev/null 2>&1 || { echo "VNC_PASSWORD is not usable" >&2; exit 1; }' \
+              'x11vnc -display :99 -forever -shared -rfbauth /tmp/.vncpass -quiet &' \
               'websockify --web=/usr/share/novnc 6080 localhost:5900 &' \
               'exec npx supergateway --stdio "node /app/src/server.mjs" --outputTransport streamableHttp --port 8000 --healthEndpoint /health' \
               > /entrypoint.sh \
@@ -150,10 +159,12 @@ services:
       - seccomp=unconfined
     shm_size: "1gb"
     user: "1000:1000"
+    environment:
+      VNC_PASSWORD: ${VNC_PASSWORD:?Set VNC_PASSWORD in .env}
     volumes:
       - ${APPDATA_DIR}/goodnotes-web-mcp:/data
     networks:
-      - proxy
+      - goodnotes-mcp
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
       interval: 30s
@@ -162,6 +173,7 @@ services:
       start_period: 60s
     labels:
       - "traefik.enable=true"
+      - "traefik.docker.network=goodnotes-mcp"
       # Public, authenticated MCP endpoint
       - "traefik.http.routers.goodnotes-mcp-rtr.entrypoints=https"
       - "traefik.http.routers.goodnotes-mcp-rtr.rule=Host(`goodnotes-mcp.example.com`)"
@@ -176,14 +188,15 @@ services:
       - "traefik.http.services.goodnotes-novnc-svc.loadbalancer.server.port=6080"
 
 networks:
-  proxy:
+  # Dedicated network: only this container and your reverse proxy.
+  goodnotes-mcp:
     external: true
 ```
 
 ## 7. First-run checklist
 
 1. `docker compose build && docker compose up -d`
-2. Open `https://goodnotes-vnc.example.com/vnc.html` (internal).
+2. Open `https://goodnotes-vnc.example.com/vnc.html` (internal) and enter your VNC password.
 3. `docker exec goodnotes-web-mcp node src/cli.mjs login --browser chrome` (saves the browser choice; the spawned window may hit section 4 — that is fine, the choice is already saved).
 4. `docker exec -it goodnotes-web-mcp node /app/login-headful.mjs`, sign in via the noVNC screen, close the window.
 5. `docker exec goodnotes-web-mcp node src/cli.mjs doctor` → `"signedIn": true`

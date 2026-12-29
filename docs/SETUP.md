@@ -4,7 +4,7 @@
 
 ## Install
 
-Requires Node.js 22.13 or later, npm, installed Google Chrome (or Microsoft Edge), and a Goodnotes account with access to its Web documents. Windows is the development platform; macOS/Linux have not been tested live.
+Requires Node.js 22.13 or later, npm, installed Google Chrome (or Microsoft Edge), and a Goodnotes account with access to its Web documents. Windows is the development platform; macOS/Linux have not been tested live. For Linux servers, see the community guide [Running Goodnotes MCP on Linux in Docker](DOCKER.md).
 
 The quickest way is the [copy-and-paste prompt](../README.md#install-with-one-prompt) in the README. To install by hand:
 
