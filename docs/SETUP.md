@@ -9,7 +9,7 @@ Requires Node.js 22.13 or later, npm, installed Google Chrome (or Microsoft Edge
 The quickest way is the [copy-and-paste prompt](../README.md#install-with-one-prompt) in the README. To install by hand:
 
 ```sh
-npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/archive/refs/heads/main.tar.gz
+npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/tarball/main
 goodnotes-web-mcp login
 ```
 
