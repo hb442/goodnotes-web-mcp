@@ -2,6 +2,10 @@
 
 0.21.0 is the first public prerelease. Earlier entries describe local development milestones, not previous public releases.
 
+## Unreleased
+
+- Update the locked `wasm-feature-detect` dependency to 1.10.1. Version 1.10.0 could not be loaded on Node.js 22, so local OCR failed there.
+
 ## 0.21.1
 
 - Change current distribution terms to the project-specific Personal Noncommercial License 1.0. Personal use by individuals, private modifications and free sharing under the same terms are permitted; commercial, professional and institutional use requires separate permission.
