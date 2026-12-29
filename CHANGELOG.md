@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Add a `goodnotes-web-mcp` command, so one `npm install -g` replaces the manual download. `goodnotes-web-mcp config` prints the MCP client entry with the correct local paths.
+- Add a copy-and-paste installation prompt for AI assistants to the English and German guides.
 - Update the locked `wasm-feature-detect` dependency to 1.10.1. Version 1.10.0 could not be loaded on Node.js 22, so local OCR failed there.
 
 ## 0.21.1

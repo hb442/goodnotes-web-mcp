@@ -13,6 +13,9 @@
   "homepage": "https://github.com/hb442/goodnotes-web-mcp#readme",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
+  "bin": {
+    "goodnotes-web-mcp": "src/cli.mjs"
+  },
   "engines": {
     "node": ">=22.13.0"
   },

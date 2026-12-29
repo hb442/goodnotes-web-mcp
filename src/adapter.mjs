@@ -154,7 +154,7 @@ export class GoodnotesAdapter {
     } catch {
       throw new GoodnotesError(
         'LOGIN_REQUIRED',
-        'Sign in once using npm run login, then close the login window.',
+        'Sign in once using goodnotes-web-mcp login (npm run login in a source checkout), then close the login window.',
       );
     }
     if (new URL(page.url()).origin !== ORIGIN)

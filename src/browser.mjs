@@ -47,6 +47,6 @@ export async function browserExecutable(browser) {
     if ((await fs.stat(candidate).catch(() => null))?.isFile()) return candidate;
   }
   throw new Error(
-    `${browser} is not installed. Install it or choose another browser with npm run login -- --browser msedge.`,
+    `${browser} is not installed. Install it or choose another browser with goodnotes-web-mcp login --browser msedge.`,
   );
 }

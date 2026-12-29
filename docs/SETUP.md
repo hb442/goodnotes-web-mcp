@@ -6,33 +6,36 @@
 
 Requires Node.js 22.13 or later, npm, installed Google Chrome (or Microsoft Edge), and a Goodnotes account with access to its Web documents. Windows is the development platform; macOS/Linux have not been tested live.
 
-Download and extract the source archive from [Releases](https://github.com/hb442/goodnotes-web-mcp/releases), or clone this repository. Open a terminal in the extracted/cloned project directory, then run:
+The quickest way is the [copy-and-paste prompt](../README.md#install-with-one-prompt) in the README. To install by hand:
 
 ```sh
-npm ci --ignore-scripts
-npm run browser:install
-npm run login
+npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/archive/refs/heads/main.tar.gz
+goodnotes-web-mcp login
 ```
 
-Sign in yourself in the separate Chrome window, then close all windows belonging to that separate profile. The login window is a normal browser launch **without automation or a debugging connection**. Your personal browser profile is not imported. Authentication challenges and two-factor prompts remain manual. On Windows, `setup.cmd` runs these installation steps.
+This installs the current `main` branch and the `goodnotes-web-mcp` command. Run the install command again to update, or `npm uninstall -g goodnotes-web-mcp` to remove the program. Your sign-in and saved data stay in the [local data folder](#local-data).
 
-To use installed Microsoft Edge instead, run `npm run login -- --browser msedge`. Browser selection is saved locally; the MCP server subsequently uses the same browser and dedicated profile. Switching browser brands creates a separate profile and requires a new sign-in. Bundled Chromium remains available via `--browser chromium`, but some identity providers may reject it. Google documents that software-controlled browsers can be refused during sign-in: [supported browser guidance](https://support.google.com/accounts/answer/7675428?hl=en).
+To work from source instead, clone this repository or extract an archive from [Releases](https://github.com/hb442/goodnotes-web-mcp/releases), then run `npm ci --ignore-scripts` and `npm run login` in that folder. In a source checkout, replace `goodnotes-web-mcp` in the commands below with `node src/cli.mjs`.
+
+Sign in yourself in the separate Chrome window, then close all windows belonging to that separate profile. The login window is a normal browser launch **without automation or a debugging connection**. Your personal browser profile is not imported. Authentication challenges and two-factor prompts remain manual. On Windows, `setup.cmd` runs the source installation steps.
+
+To use installed Microsoft Edge instead, run `goodnotes-web-mcp login --browser msedge`. Browser selection is saved locally; the MCP server subsequently uses the same browser and dedicated profile. Switching browser brands creates a separate profile and requires a new sign-in. Bundled Chromium remains available in a source checkout via `npm run browser:install` and `--browser chromium`, but some identity providers may reject it. Google documents that software-controlled browsers can be refused during sign-in: [supported browser guidance](https://support.google.com/accounts/answer/7675428?hl=en).
 
 ```sh
-npm run doctor
+goodnotes-web-mcp doctor
 ```
 
 For the first write, duplicate a non-critical board in Goodnotes and give the copy a clear test title. Explicitly allow only the copy:
 
 ```sh
-node src/cli.mjs allow "https://web.goodnotes.com/s/YOUR_DOCUMENT_ID" "MCP Test Board"
+goodnotes-web-mcp allow "https://web.goodnotes.com/s/YOUR_DOCUMENT_ID" "MCP Test Board"
 ```
 
-The URL and exact title are both checked. Restart the MCP server after changing permissions from the CLI. Existing documents are not writable by default. Documents explicitly created or duplicated by an MCP call are automatically authorized, and verified renames update that document's title binding. You can remove a permission using `node src/cli.mjs revoke "https://web.goodnotes.com/s/YOUR_DOCUMENT_ID"`.
+The URL and exact title are both checked. Restart the MCP server after changing permissions from the CLI. Existing documents are not writable by default. Documents explicitly created or duplicated by an MCP call are automatically authorized, and verified renames update that document's title binding. You can remove a permission using `goodnotes-web-mcp revoke "https://web.goodnotes.com/s/YOUR_DOCUMENT_ID"`.
 
 ## Connect an MCP client
 
-Use a local **stdio** connection. Set `command` to your Node executable and use an absolute path to `src/server.mjs`. The server does not need a particular working directory.
+Use a local **stdio** connection. `goodnotes-web-mcp config` prints the entry with the correct paths for your computer; add it to your client and restart the client. To write it yourself, set `command` to your Node executable and use an absolute path to `src/server.mjs`. The server does not need a particular working directory.
 
 ```json
 {
