@@ -30,26 +30,35 @@ Der Helfer läuft in einer eigenen, unsichtbaren Browser-Sitzung. Er steuert wed
 
 ## Einrichten
 
-**Am einfachsten mit einem Prompt.** Kopiere ihn in einen Assistenten, der auf deinem Rechner Befehle ausführen kann, zum Beispiel Claude Code oder Codex:
-
-```text
-Installiere den Goodnotes-MCP-Server von https://github.com/hb442/goodnotes-web-mcp auf diesem Rechner und verbinde ihn mit der App, die ich gerade benutze.
-
-Wenn du hier Befehle ausführen kannst, erledige die Schritte selbst und halte nur an, wenn ich etwas tun muss. Wenn nicht, führe mich einzeln durch die Schritte.
-
-1. Prüfe, ob Node.js ab Version 22.13 und Google Chrome oder Microsoft Edge installiert sind. Frag mich, bevor du etwas Fehlendes installierst.
-2. Führe aus: npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/archive/refs/heads/main.tar.gz
-3. Führe aus: goodnotes-web-mcp login
-   (mit --browser msedge, falls ich nur Edge habe)
-   Es öffnet ein eigenes Browserfenster und wartet, bis es geschlossen ist. Plane dafür mehrere Minuten ein. Ich melde mich dort selbst bei Goodnotes an und schließe dann das Fenster. Frag mich nie nach meinem Passwort.
-4. Führe aus: goodnotes-web-mcp doctor
-   Es sollte "signedIn": true melden.
-5. Führe aus: goodnotes-web-mcp config
-   Trage den ausgegebenen Eintrag "goodnotes-web" in die MCP-Einstellungen dieser App ein und lass meine anderen Server unverändert.
-6. Sag mir, dass ich die App neu starten soll. Liste danach zum Test meine Goodnotes-Dokumente auf. Bearbeite noch nichts.
-```
-
-Ein Chatbot, der nur im Browser läuft, kann den Server nicht starten. Es braucht eine App, die lokale MCP-Server unterstützt.
+> [!TIP]
+> **Diesen Prompt kopieren, in Claude Code oder Codex einfügen, fertig.** Du meldest dich nur selbst bei Goodnotes an.
+>
+> ```text
+> Installiere den Goodnotes-MCP-Server von https://github.com/hb442/goodnotes-web-mcp
+> auf diesem Rechner und verbinde ihn mit der App, die ich gerade benutze.
+>
+> Wenn du hier Befehle ausführen kannst, erledige die Schritte selbst und halte nur
+> an, wenn ich etwas tun muss. Wenn nicht, führe mich einzeln durch die Schritte.
+>
+> 1. Prüfe, ob Node.js ab Version 22.13 und Google Chrome oder Microsoft Edge
+>    installiert sind. Frag mich, bevor du etwas Fehlendes installierst.
+> 2. Führe aus:
+>    npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/tarball/main
+> 3. Führe aus: goodnotes-web-mcp login
+>    (mit --browser msedge, falls ich nur Edge habe)
+>    Es öffnet ein eigenes Browserfenster und wartet, bis es geschlossen ist. Plane
+>    dafür mehrere Minuten ein. Ich melde mich dort selbst bei Goodnotes an und
+>    schließe dann das Fenster. Frag mich nie nach meinem Passwort.
+> 4. Führe aus: goodnotes-web-mcp doctor
+>    Es sollte "signedIn": true melden.
+> 5. Führe aus: goodnotes-web-mcp config
+>    Trage den ausgegebenen Eintrag "goodnotes-web" in die MCP-Einstellungen dieser
+>    App ein und lass meine anderen Server unverändert.
+> 6. Sag mir, dass ich die App neu starten soll. Liste danach zum Test meine
+>    Goodnotes-Dokumente auf. Bearbeite noch nichts.
+> ```
+>
+> Ein Chatbot, der nur im Browser läuft, kann den Server nicht starten. Es braucht eine App, die lokale MCP-Server unterstützt.
 
 **Von Hand:**
 
@@ -57,7 +66,7 @@ Ein Chatbot, der nur im Browser läuft, kann den Server nicht starten. Es brauch
 2. Im Terminal installieren und anmelden:
 
 ```sh
-npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/archive/refs/heads/main.tar.gz
+npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/tarball/main
 goodnotes-web-mcp login
 ```
 

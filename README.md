@@ -1,3 +1,39 @@
+# Goodnotes MCP Server for Claude, Codex and other AI assistants
+
+**Let your AI assistant search, read and edit the notes you already have in Goodnotes.**
+
+## Install with one prompt
+
+> [!TIP]
+> **Copy this prompt, paste it into Claude Code or Codex, and let it do the setup.** You only sign in to Goodnotes yourself.
+>
+> ```text
+> Install the Goodnotes MCP server from https://github.com/hb442/goodnotes-web-mcp
+> on this computer and connect it to the app I am using.
+>
+> If you can run commands here, do the steps yourself and stop only where I have
+> to act. If you cannot, guide me through them one at a time.
+>
+> 1. Check that Node.js 22.13 or newer and Google Chrome or Microsoft Edge are
+>    installed. Ask me before installing anything that is missing.
+> 2. Run:
+>    npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/tarball/main
+> 3. Run: goodnotes-web-mcp login
+>    (add --browser msedge if I only have Edge)
+>    It opens a separate browser window and waits until that window is closed, so
+>    allow several minutes. I sign in to Goodnotes there myself and then close the
+>    window. Never ask me for my password.
+> 4. Run: goodnotes-web-mcp doctor
+>    It should report "signedIn": true.
+> 5. Run: goodnotes-web-mcp config
+>    Add the printed "goodnotes-web" entry to the MCP settings of this app and
+>    keep my other servers.
+> 6. Tell me to restart the app. After that, list my Goodnotes documents as a
+>    test. Do not edit anything yet.
+> ```
+>
+> Use the copy button in the top right corner of the box. You need an app that can launch local MCP servers; a chatbot that only runs in the browser cannot use the finished connection. Prefer to do it yourself? [Install by hand](#install-by-hand).
+
 <p align="center">
   <img src="docs/assets/hero.svg" alt="Goodnotes Web MCP — connect your notes to your AI assistant. Read, organize and build learning boards." width="1000">
 </p>
@@ -10,9 +46,9 @@
   <a href="https://github.com/hb442/goodnotes-web-mcp/issues">Report an issue</a>
 </p>
 
-# Goodnotes MCP Server for Claude, Codex and other AI assistants
+## What it does
 
-**Let your AI assistant search, read and edit the notes you already have in Goodnotes.** Find a passage, organize your notebooks, revise a card, or turn a lecture into a learning board with source images and practice questions.
+Find a passage, organize your notebooks, revise a card, or turn a lecture into a learning board with source images and practice questions.
 
 Goodnotes' own ChatGPT and Claude integration [creates new documents only](https://support.goodnotes.com/hc/en-us/articles/15790373823887) and cannot edit or analyze documents already in your library. This MCP server works with your existing library, through a separate local browser session on Goodnotes Web.
 
@@ -21,29 +57,6 @@ Goodnotes' own ChatGPT and Claude integration [creates new documents only](https
 - **Start with a copy:** try a duplicated board and inspect the result before using originals.
 
 Experimental **v0.21.1**, with 107 actions. Developed and live-tested on Windows with Chrome.
-
-## Install with one prompt
-
-Copy this into an assistant that can run commands on your computer, such as Claude Code or Codex:
-
-```text
-Install the Goodnotes MCP server from https://github.com/hb442/goodnotes-web-mcp on this computer and connect it to the app I am using.
-
-If you can run commands here, do the steps yourself and stop only where I have to act. If you cannot, guide me through them one at a time.
-
-1. Check that Node.js 22.13 or newer and Google Chrome or Microsoft Edge are installed. Ask me before installing anything that is missing.
-2. Run: npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/archive/refs/heads/main.tar.gz
-3. Run: goodnotes-web-mcp login
-   (add --browser msedge if I only have Edge)
-   It opens a separate browser window and waits until that window is closed, so allow several minutes. I sign in to Goodnotes there myself and then close the window. Never ask me for my password.
-4. Run: goodnotes-web-mcp doctor
-   It should report "signedIn": true.
-5. Run: goodnotes-web-mcp config
-   Add the printed "goodnotes-web" entry to the MCP settings of this app and keep my other servers.
-6. Tell me to restart the app. After that, list my Goodnotes documents as a test. Do not edit anything yet.
-```
-
-Other chatbots can walk you through the same steps, but the finished connection needs an app that can launch local MCP servers. A chatbot that only runs in the browser cannot use it. Prefer to do it yourself? [Install by hand](#install-by-hand).
 
 **Unofficial community project.** Not affiliated with Goodnotes. Licensed for **personal, noncommercial use**; [read the terms](LICENSE). The server uses its own browser profile and does not capture or control your desktop.
 
@@ -82,7 +95,7 @@ You need **Node.js 22.13+**, **Google Chrome or Microsoft Edge**, a Goodnotes ac
 ### 1. Install and sign in
 
 ```sh
-npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/archive/refs/heads/main.tar.gz
+npm install -g --ignore-scripts https://github.com/hb442/goodnotes-web-mcp/tarball/main
 goodnotes-web-mcp login
 goodnotes-web-mcp doctor
 ```
