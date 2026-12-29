@@ -90,7 +90,7 @@ These are requests for your MCP assistant, not built-in one-click commands. The 
 
 ## Install by hand
 
-You need **Node.js 22.13+**, **Google Chrome or Microsoft Edge**, a Goodnotes account that can access its documents on the Web, and an MCP client that can launch local programs. macOS and Linux have not been tested live.
+You need **Node.js 22.13+**, **Google Chrome or Microsoft Edge**, a Goodnotes account that can access its documents on the Web, and an MCP client that can launch local programs. macOS and Linux have not been tested live; for Linux there is a [community guide for Docker](docs/DOCKER.md).
 
 ### 1. Install and sign in
 
